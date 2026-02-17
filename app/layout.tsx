@@ -18,9 +18,8 @@ const sora = Sora({
 })
 
 export const metadata: Metadata = {
-  title: 'NexaTech Solutions - Innovative IT Solutions',
-  description:
-    'Leading IT company providing cutting-edge software solutions and digital transformation services',
+   title: 'iSparx Infotech',
+  description: 'Building digital solutions that help businesses grow, scale, and stay future-ready.',
 }
 
 export default function RootLayout({

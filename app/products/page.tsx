@@ -22,9 +22,7 @@ export default function Products() {
   const products = [
     {
       name: 'Data Kavach',
-      // ✅ keep your existing slug if you want (not used for scroll now)
       slug: 'datakavach',
-      // ✅ IMPORTANT: this is the ID used for /products#data-kavach
       sectionId: 'data-kavach',
       logo: '/datakavach logo.png',
       exploreUrl: 'https://datakavach.in',
@@ -58,9 +56,8 @@ export default function Products() {
     {
       name: 'ONSSPro',
       slug: 'onsspro',
-      // ✅ IMPORTANT: this is the ID used for /products#onsspro
       sectionId: 'onsspro',
-      logo: '/onsspro logo.png',
+      logo: '/Onsspro.png',
       exploreUrl: 'https://example.com/onsspro', // ✅ replace with your real ONSSPro link
       tagline: 'Real-Time Field Team Location Tracking',
       description:
@@ -130,7 +127,7 @@ export default function Products() {
       {products.map((product, index) => (
         <section
           key={index}
-          id={product.sectionId} // ✅ THIS enables /products#data-kavach and /products#onsspro
+          id={product.sectionId}
           className={`section-container ${index % 2 === 0 ? 'bg-white' : 'bg-slate-50'}`}
         >
           <div className="grid lg:grid-cols-2 gap-12 items-center">
@@ -141,15 +138,24 @@ export default function Products() {
               transition={{ duration: 0.8 }}
               className={index % 2 === 1 ? 'lg:order-2' : ''}
             >
-              <div className={`inline-block px-4 py-2 rounded-full bg-gradient-to-r ${product.gradient} text-white text-sm font-semibold mb-4`}>
+              <div
+                className={`inline-block px-4 py-2 rounded-full bg-gradient-to-r ${product.gradient} text-white text-sm font-semibold mb-4`}
+              >
                 Featured Product
               </div>
 
-              {/* Product Logo + Name */}
-              <div className="flex items-center gap-4 mb-4">
-                <div className="relative w-14 h-14 rounded-2xl bg-white/70 border border-slate-200 shadow-sm flex items-center justify-center overflow-hidden">
-                  <Image src={product.logo} alt={`${product.name} logo`} fill className="object-contain p-2" />
+              {/* ✅ Product Logo + Name (UPDATED: bigger logo, no box) */}
+              <div className="flex items-center gap-5 mb-4">
+                <div className="relative w-42 h-20 sm:w-40 sm:h-24 md:w-44 md:h-28">
+                  <Image
+                    src={product.logo}
+                    alt={`${product.name} logo`}
+                    fill
+                    className="object-contain"
+                    priority={index === 0}
+                  />
                 </div>
+
                 <h2 className="text-4xl md:text-6xl font-display font-bold text-slate-900">{product.name}</h2>
               </div>
 
@@ -166,7 +172,6 @@ export default function Products() {
                   Request Demo
                 </Link>
 
-                {/* Explore Button */}
                 <a href={product.exploreUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary">
                   Explore {product.name} →
                 </a>
@@ -181,7 +186,9 @@ export default function Products() {
               className={index % 2 === 1 ? 'lg:order-1' : ''}
             >
               <div className="glass-effect p-8 rounded-3xl relative overflow-hidden">
-                <div className={`absolute top-0 right-0 w-64 h-64 bg-gradient-to-br ${product.gradient} rounded-full blur-3xl opacity-20`}></div>
+                <div
+                  className={`absolute top-0 right-0 w-64 h-64 bg-gradient-to-br ${product.gradient} rounded-full blur-3xl opacity-20`}
+                ></div>
 
                 <div className="relative z-10">
                   <h3 className="text-2xl font-display font-bold mb-6 text-slate-900">Key Features</h3>

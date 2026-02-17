@@ -213,7 +213,7 @@ export default function Contact() {
                     onChange={handleChange}
                     required
                     className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-100 transition"
-                    placeholder="John Doe"
+                    placeholder="Hemant Patil"
                   />
                 </div>
 
